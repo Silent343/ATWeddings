@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Disallow: /api/
+
+Sitemap: https://elite-events-iqts.vercel.app/sitemap.xml

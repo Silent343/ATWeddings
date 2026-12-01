@@ -1,4 +1,5 @@
 import { MESSAGE_WORD_LIMIT, countMessageWords, messageLimitError } from "./contact-message.js";
+import { analyticsAvailable, setAnalyticsConsent } from "./google-analytics.js";
 
 const mediaItem = (type, number, aspectRatio) => {
   const id = String(number).padStart(2, "0");
@@ -347,6 +348,35 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
     element.classList.add("is-pending");
     revealObserver.observe(element);
   });
+
+  const sceneObserver = new IntersectionObserver((entries, observer) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      target.classList.remove("is-scene-pending");
+      target.classList.add("is-scene-playing");
+      observer.unobserve(target);
+    }
+  }, { threshold: .14, rootMargin: "0px 0px -24px" });
+
+  for (const title of document.querySelectorAll("[data-word-reveal]")) {
+    const text = title.textContent.trim();
+    const visual = document.createElement("span");
+    visual.setAttribute("aria-hidden", "true");
+    text.split(/\s+/).forEach((word, index) => {
+      if (index > 0) visual.append(" ");
+      const piece = document.createElement("span");
+      piece.className = "reveal-word";
+      piece.style.setProperty("--word-delay", (index * 86) + "ms");
+      piece.textContent = word;
+      visual.append(piece);
+    });
+    title.setAttribute("aria-label", text);
+    title.replaceChildren(visual);
+  }
+  document.querySelectorAll("[data-word-reveal], [data-service-deck], [data-service-card]").forEach((element) => {
+    element.classList.add("is-scene-pending");
+    sceneObserver.observe(element);
+  });
 }
 
 const dateInput = document.querySelector('input[type="date"]');
@@ -402,6 +432,7 @@ Object.keys(validationMessages).forEach((name) => {
 
 const messageField = fieldElement("message");
 const wordCount = document.querySelector("#message-word-count");
+let lastServiceMessage = "";
 const updateWordCount = () => {
   if (!messageField || !wordCount) return;
   const words = countMessageWords(messageField.value);
@@ -411,8 +442,26 @@ const updateWordCount = () => {
   if (error || messageField.getAttribute("aria-invalid") === "true") setFieldError("message", error);
 };
 messageField?.addEventListener("input", updateWordCount);
-contactForm?.addEventListener("reset", () => queueMicrotask(updateWordCount));
+contactForm?.addEventListener("reset", () => {
+  lastServiceMessage = "";
+  queueMicrotask(updateWordCount);
+});
 updateWordCount();
+
+document.querySelectorAll("[data-service]").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    if (!messageField || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const service = link.dataset.service.toLocaleLowerCase("es-PE");
+    const message = "Hola, equipo de ÉLITE. Me interesa el servicio de " + service + " para mi celebración. ¿Podrían orientarme sobre la disponibilidad y cómo solicitar una cotización? Gracias.";
+    let draft = messageField.value;
+    if (lastServiceMessage && (draft === lastServiceMessage || draft.startsWith(lastServiceMessage + "\n\n"))) {
+      draft = draft.slice(lastServiceMessage.length).trimStart();
+    }
+    messageField.value = draft.trim() ? message + "\n\n" + draft : message;
+    lastServiceMessage = message;
+    messageField.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+});
 
 const refreshCsrfToken = async () => {
   const response = await fetch("/api/csrf", { headers: { Accept: "application/json" }, credentials: "same-origin" });
@@ -495,16 +544,41 @@ contactForm?.addEventListener("submit", async (event) => {
 refreshCsrfToken().catch(() => showFormStatus("El formulario no está disponible temporalmente.", "error"));
 
 const cookieBanner = document.querySelector("#cookie-banner");
-const consentKey = "elite_cookie_consent_v1";
+const cookieSettings = document.querySelector("[data-cookie-settings]");
+const analyticsButton = cookieBanner?.querySelector('[data-cookie-choice="analytics"]');
+const analyticsDescription = document.querySelector("#analytics-description");
+const consentKey = analyticsAvailable ? "elite_cookie_consent_v2" : "elite_cookie_consent_v1";
 let savedCookieChoice = null;
 try { savedCookieChoice = localStorage.getItem(consentKey); } catch {}
-if (cookieBanner && !savedCookieChoice) cookieBanner.hidden = false;
-cookieBanner?.querySelectorAll("[data-cookie-choice]").forEach((button) => {
-  button.addEventListener("click", () => {
-    try { localStorage.setItem(consentKey, button.dataset.cookieChoice); } catch {}
-    cookieBanner.hidden = true;
+if (cookieBanner) {
+  const allowed = analyticsAvailable && savedCookieChoice === "analytics";
+  const hasChoice = allowed || savedCookieChoice === "essential" || (!analyticsAvailable && savedCookieChoice === "all");
+  cookieBanner.hidden = hasChoice;
+  if (analyticsButton) analyticsButton.hidden = !analyticsAvailable;
+  if (analyticsDescription) analyticsDescription.hidden = !analyticsAvailable;
+  setAnalyticsConsent(allowed);
+
+  let settingsOpened = false;
+  if (cookieSettings) cookieSettings.hidden = false;
+  cookieSettings?.addEventListener("click", () => {
+    settingsOpened = true;
+    cookieBanner.hidden = false;
+    cookieBanner.scrollIntoView({ block: "start" });
+    cookieBanner.focus({ preventScroll: true });
   });
-});
+
+  cookieBanner.querySelectorAll("[data-cookie-choice]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const choice = button.dataset.cookieChoice;
+      if (choice === "analytics" && !analyticsAvailable) return;
+      try { localStorage.setItem(consentKey, choice); } catch {}
+      setAnalyticsConsent(choice === "analytics");
+      cookieBanner.hidden = true;
+      if (settingsOpened) cookieSettings?.focus();
+      settingsOpened = false;
+    });
+  });
+}
 
 document.querySelector("#current-year").textContent = String(new Date().getFullYear());
 updateCounts();

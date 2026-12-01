@@ -6,18 +6,20 @@
   <meta name="description" content="ÉLITE Event's Iquitos diseña, planifica y coordina bodas con intención en Iquitos, Perú.">
   <meta name="author" content="ÉLITE Event's Iquitos">
   <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://elite-events-iqts.vercel.app/">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f8f3ec">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://elite-events-iqts.vercel.app/">
   <meta property="og:locale" content="es_PE">
   <meta property="og:title" content="ÉLITE Event's Iquitos — Wedding & Event Planner">
   <meta property="og:description" content="Diseñamos, planificamos y coordinamos celebraciones con intención en Iquitos, Perú.">
-  <meta property="og:image" content="/assets/elite-events-hero-violin-1600.webp">
+  <meta property="og:image" content="https://elite-events-iqts.vercel.app/assets/elite-events-hero-violin-1600.webp">
   <meta property="og:image:alt" content="Una violinista toca durante una celebración en Iquitos">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ÉLITE Event's Iquitos">
   <meta name="twitter:description" content="Celebraciones con alma, hechas para recordar.">
-  <meta name="twitter:image" content="/assets/elite-events-hero-violin-1600.webp">
+  <meta name="twitter:image" content="https://elite-events-iqts.vercel.app/assets/elite-events-hero-violin-1600.webp">
   <title>ÉLITE Event's Iquitos — Wedding & Event Planner</title>
   <link rel="icon" href="assets/elite-events-emblema.webp" type="image/webp">
   <link rel="preload" as="image" type="image/webp" imagesrcset="assets/elite-events-hero-violin-960.webp 960w, assets/elite-events-hero-violin-1600.webp 1600w, assets/elite-events-hero-violin-2560.webp 2560w, assets/elite-events-hero-violin-3840.webp 3840w" imagesizes="(max-width: 760px) max(100vw, 590px), max(89vw, 150dvh)">
@@ -58,9 +60,13 @@
       </div>
     </section>
 
-    <aside class="cookie-banner" id="cookie-banner" aria-labelledby="cookie-title" hidden>
-      <div><h2 id="cookie-title">Preferencias de cookies</h2><p>Usamos almacenamiento esencial para proteger el formulario y recordar tu preferencia. No cargamos analítica ni publicidad sin tu permiso.</p></div>
-      <div class="cookie-actions"><button class="button button--small" type="button" data-cookie-choice="all">Aceptar</button><button class="cookie-secondary" type="button" data-cookie-choice="essential">Solo esenciales</button></div>
+    <aside class="cookie-banner" id="cookie-banner" aria-labelledby="cookie-title" tabindex="-1" hidden>
+      <div>
+        <h2 id="cookie-title">Preferencias de cookies</h2>
+        <p id="cookie-description">Usamos almacenamiento esencial para proteger el formulario y recordar tu preferencia.</p>
+        <p id="analytics-description" hidden>Con tu permiso, Google Analytics mide las visitas a esta página. Puedes cambiar tu elección en cualquier momento. <a href="/privacidad.html#cookies">Más información</a>.</p>
+      </div>
+      <div class="cookie-actions"><button class="button button--small" type="button" data-cookie-choice="analytics" hidden>Aceptar analítica</button><button class="cookie-secondary" type="button" data-cookie-choice="essential">Solo esenciales</button></div>
     </aside>
 
     <section class="story section" id="propuesta" aria-labelledby="story-title" tabindex="-1">
@@ -75,7 +81,7 @@
       </div>
       <div class="story-copy reveal">
         <p class="eyebrow"><span></span> Nuestra manera de hacer</p>
-        <h2 id="story-title">Tu historia marca el rumbo. Nosotras cuidamos el camino.</h2>
+        <h2 id="story-title" data-word-reveal>Tu historia marca el rumbo. Nosotras cuidamos el camino.</h2>
         <p>Desde la primera conversación hasta el último abrazo de la noche, transformamos tus ideas en una experiencia coherente, personal y serena.</p>
         <div class="values-list">
           <article><span>01</span><div><h3>Planificación cercana</h3><p>Un proceso claro, organizado y construido alrededor de tus prioridades.</p></div></article>
@@ -87,13 +93,13 @@
 
     <section class="services section" id="servicios" aria-labelledby="services-title" tabindex="-1">
       <div class="section-heading reveal">
-        <div><p class="eyebrow"><span></span> Servicios</p><h2 id="services-title">El soporte que tu celebración necesita.</h2></div>
+        <div><p class="eyebrow"><span></span> Servicios</p><h2 id="services-title" data-word-reveal>El soporte que tu celebración necesita.</h2></div>
         <p>Elige el nivel de acompañamiento y construiremos una propuesta ajustada a tu fecha, estilo y prioridades.</p>
       </div>
-      <div class="service-grid">
-        <article class="service-card reveal"><p class="service-number">01</p><h3>Planificación integral</h3><p>Diseñamos y gestionamos la celebración completa, desde el concepto hasta el cierre.</p><ul><li>Concepto y dirección creativa</li><li>Presupuesto y proveedores</li><li>Producción y coordinación total</li></ul><a href="#contacto">Quiero este servicio <span aria-hidden="true">→</span></a></article>
-        <article class="service-card service-card--featured reveal"><p class="service-kicker">Más elegido</p><p class="service-number">02</p><h3>Coordinación del día</h3><p>Tomamos el control de la agenda y el equipo para que todo fluya como fue planeado.</p><ul><li>Revisión previa del evento</li><li>Cronograma y confirmaciones</li><li>Supervisión de inicio a fin</li></ul><a href="#contacto">Quiero este servicio <span aria-hidden="true">→</span></a></article>
-        <article class="service-card reveal"><p class="service-number">03</p><h3>Diseño y ambientación</h3><p>Construimos una atmósfera memorable y cuidamos su ejecución en cada rincón.</p><ul><li>Paleta y concepto visual</li><li>Styling de espacios</li><li>Montaje y desmontaje</li></ul><a href="#contacto">Quiero este servicio <span aria-hidden="true">→</span></a></article>
+      <div class="service-grid" data-service-deck>
+        <article class="service-card" data-service-card><p class="service-number">01</p><h3>Planificación integral</h3><p>Diseñamos y gestionamos la celebración completa, desde el concepto hasta el cierre.</p><ul><li>Concepto y dirección creativa</li><li>Presupuesto y proveedores</li><li>Producción y coordinación total</li></ul><a href="#contacto" data-service="Planificación integral" aria-label="Quiero este servicio: Planificación integral">Quiero este servicio <span aria-hidden="true">→</span></a></article>
+        <article class="service-card service-card--featured" data-service-card><p class="service-kicker">Más elegido</p><p class="service-number">02</p><h3>Coordinación del día</h3><p>Tomamos el control de la agenda y el equipo para que todo fluya como fue planeado.</p><ul><li>Revisión previa del evento</li><li>Cronograma y confirmaciones</li><li>Supervisión de inicio a fin</li></ul><a href="#contacto" data-service="Coordinación del día" aria-label="Quiero este servicio: Coordinación del día">Quiero este servicio <span aria-hidden="true">→</span></a></article>
+        <article class="service-card" data-service-card><p class="service-number">03</p><h3>Diseño y ambientación</h3><p>Construimos una atmósfera memorable y cuidamos su ejecución en cada rincón.</p><ul><li>Paleta y concepto visual</li><li>Styling de espacios</li><li>Montaje y desmontaje</li></ul><a href="#contacto" data-service="Diseño y ambientación" aria-label="Quiero este servicio: Diseño y ambientación">Quiero este servicio <span aria-hidden="true">→</span></a></article>
       </div>
     </section>
 
@@ -110,7 +116,7 @@
 
     <section class="contact section" id="contacto" aria-labelledby="contact-title" tabindex="-1">
       <div class="contact-intro reveal">
-        <p class="eyebrow"><span></span> Hablemos de tu fecha</p><h2 id="contact-title">Tu celebración puede empezar aquí.</h2><p>Cuéntanos lo esencial. Te responderemos para conocerte, resolver tus dudas y preparar el siguiente paso.</p>
+        <p class="eyebrow"><span></span> Aquí empieza lo bonito</p><h2 id="contact-title">Tu <strong>día</strong>, <em>a tu manera.</em></h2><p>Cuéntanos lo esencial. Te responderemos para conocerte, resolver tus dudas y preparar el siguiente paso.</p>
         <address><a href="tel:+51999999999"> +51 977 969 259 / +51 947 415 171 </a><a href="mailto:elite.events.iqts@gmail.com">elite.events.iqts@gmail.com</a><span>Iquitos, Perú</span></address>
       </div>
       <form class="contact-form reveal" action="/api/contact" method="post" novalidate>
@@ -137,7 +143,7 @@
 
   <footer class="site-footer">
     <div class="footer-main reveal"><a class="footer-brand" href="#inicio"><img src="assets/elite-events-emblema.webp" alt="ÉLITE Event's Iquitos" width="120" height="98" loading="lazy" decoding="async"></a><p>Creamos celebraciones que se sienten profundamente tuyas.</p><div class="footer-nav"><a href="#propuesta">Nosotros</a><a href="#servicios">Servicios</a><a href="#portafolio">Portafolio</a><a href="#contacto">Contacto</a></div><div class="footer-social"><a href="https://www.instagram.com/atorres_weddingplanner/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.facebook.com/profile.php?id=100064006771674" target="_blank" rel="noopener noreferrer">Facebook ↗</a></div></div>
-    <div class="footer-bottom"><span>© <span id="current-year"></span> ÉLITE Event's Iquitos</span><nav class="footer-legal" aria-label="Información legal"><a href="/privacidad.html">Política de privacidad</a><a href="/terminos.html">Términos y condiciones</a></nav><span>Iquitos, Perú</span></div>
+    <div class="footer-bottom"><span>© <span id="current-year"></span> ÉLITE Event's Iquitos</span><nav class="footer-legal" aria-label="Información legal"><a href="/privacidad.html">Política de privacidad</a><a href="/terminos.html">Términos y condiciones</a><button class="footer-cookie-settings" type="button" data-cookie-settings hidden>Preferencias de cookies</button></nav><span>Iquitos, Perú</span></div>
   </footer>
 
   <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-location">
