@@ -1,8 +1,8 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
+import { MAX_CONTACT_BODY_BYTES, countMessageWords, messageLimitError, normalizeContactMessage } from "../contact-message.js";
 
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUESTS = 5;
-const MAX_BODY_BYTES = 16 * 1024;
 const CSRF_TOKEN_TTL_SECONDS = 60 * 60;
 const rateLimitStore = globalThis.__eliteContactRateLimit ?? new Map();
 globalThis.__eliteContactRateLimit = rateLimitStore;
@@ -118,23 +118,17 @@ const consumeRateLimit = (req) => {
 const parseBody = (req) => {
   if (req.body && typeof req.body === "object" && !Buffer.isBuffer(req.body)) {
     if (Array.isArray(req.body)) throw new SyntaxError("Body must be an object");
-    if (Buffer.byteLength(JSON.stringify(req.body), "utf8") > MAX_BODY_BYTES) throw new Error("PAYLOAD_TOO_LARGE");
+    if (Buffer.byteLength(JSON.stringify(req.body), "utf8") > MAX_CONTACT_BODY_BYTES) throw new Error("PAYLOAD_TOO_LARGE");
     return req.body;
   }
   const raw = Buffer.isBuffer(req.body) ? req.body.toString("utf8") : String(req.body || "");
-  if (Buffer.byteLength(raw, "utf8") > MAX_BODY_BYTES) throw new Error("PAYLOAD_TOO_LARGE");
+  if (Buffer.byteLength(raw, "utf8") > MAX_CONTACT_BODY_BYTES) throw new Error("PAYLOAD_TOO_LARGE");
   return raw ? JSON.parse(raw) : {};
 };
 
 const normalizeSingleLine = (value, maxLength) => String(value ?? "")
   .replace(/[\u0000-\u001f\u007f]/g, " ")
   .replace(/\s+/g, " ")
-  .trim()
-  .slice(0, maxLength);
-
-const normalizeMessage = (value, maxLength) => String(value ?? "")
-  .replace(/\r\n?/g, "\n")
-  .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "")
   .trim()
   .slice(0, maxLength);
 
@@ -152,7 +146,7 @@ const validatePayload = (body) => {
     phone: normalizeSingleLine(body.phone, 20),
     email: normalizeSingleLine(body.email, 120).toLowerCase(),
     date: normalizeSingleLine(body.date || body.eventDate, 10),
-    message: normalizeMessage(body.message, 1200),
+    message: normalizeContactMessage(body.message),
     website: normalizeSingleLine(body.website, 200),
     consent: body.consent === true || body.consent === "true" || body.consent === "on" || body.consent === 1,
   };
@@ -167,7 +161,8 @@ const validatePayload = (body) => {
       errors.date = "Selecciona una fecha válida.";
     }
   }
-  if (data.message.length < 20) errors.message = "Cuéntanos un poco más sobre tu celebración.";
+  const messageError = messageLimitError(countMessageWords(data.message));
+  if (messageError) errors.message = messageError;
   if (!data.consent) errors.consent = "Debes aceptar el uso de tus datos para responderte.";
 
   return { data, errors };
@@ -251,7 +246,7 @@ export default async function handler(req, res) {
   }
 
   const declaredLength = Number(req.headers["content-length"] || 0);
-  if (declaredLength > MAX_BODY_BYTES) {
+  if (declaredLength > MAX_CONTACT_BODY_BYTES) {
     return sendJson(res, 413, { ok: false, message: "La consulta es demasiado extensa." });
   }
 

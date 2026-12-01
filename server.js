@@ -3,6 +3,7 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { MAX_CONTACT_BODY_BYTES, countMessageWords, messageLimitError, normalizeContactMessage } from "./contact-message.js";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const HOST = process.env.HOST || "127.0.0.1";
@@ -12,7 +13,6 @@ const SITE_ORIGIN = (process.env.SITE_ORIGIN || "").replace(/\/$/, "");
 const TRUST_PROXY = process.env.TRUST_PROXY === "true";
 const RATE_WINDOW = Number.parseInt(process.env.RATE_LIMIT_WINDOW_MS || "900000", 10);
 const RATE_MAX = Number.parseInt(process.env.RATE_LIMIT_MAX || "5", 10);
-const MAX_BODY_BYTES = 16 * 1024;
 
 if (IS_PRODUCTION && (!SITE_ORIGIN || !SITE_ORIGIN.startsWith("https://"))) {
   console.error("SITE_ORIGIN debe ser un origen HTTPS válido en producción.");
@@ -98,7 +98,7 @@ const readJsonBody = (req) => new Promise((resolve, reject) => {
   const chunks = [];
   req.on("data", (chunk) => {
     received += chunk.length;
-    if (received > MAX_BODY_BYTES && !tooLarge) {
+    if (received > MAX_CONTACT_BODY_BYTES && !tooLarge) {
       tooLarge = true;
       reject(Object.assign(new Error("BODY_TOO_LARGE"), { status: 413 }));
       return;
@@ -119,7 +119,7 @@ const escapeHtml = (value) => cleanText(value).replace(/[&<>"']/g, (character) =
 const validateContact = (body) => {
   const data = {
     name: cleanText(body.name), phone: cleanText(body.phone), email: cleanText(body.email).toLowerCase(),
-    date: cleanText(body.date), message: cleanText(body.message), consent: body.consent === true,
+    date: cleanText(body.date), message: normalizeContactMessage(body.message), consent: body.consent === true,
     website: cleanText(body.website), startedAt: Number(body.startedAt)
   };
   const fields = {};
@@ -127,7 +127,8 @@ const validateContact = (body) => {
   if (!/^\+?[0-9()\s-]{7,20}$/.test(data.phone)) fields.phone = "Escribe un número de celular válido.";
   if (data.email.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/u.test(data.email)) fields.email = "Escribe un correo válido, por ejemplo nombre@dominio.com.";
   if (data.date && !/^\d{4}-\d{2}-\d{2}$/.test(data.date)) fields.date = "Selecciona una fecha válida.";
-  if (data.message.length < 20 || data.message.length > 1200) fields.message = "Cuéntanos un poco más: entre 20 y 1200 caracteres.";
+  const messageError = messageLimitError(countMessageWords(data.message));
+  if (messageError) fields.message = messageError;
   if (!data.consent) fields.consent = "Necesitamos tu autorización para responder la consulta.";
   if (data.website) fields.form = "No pudimos validar el formulario.";
   if (!Number.isFinite(data.startedAt) || Date.now() - data.startedAt < 2000 || Date.now() - data.startedAt > 7_200_000) fields.form = "Actualiza la página e inténtalo nuevamente.";
@@ -196,7 +197,7 @@ const handleContact = async (req, res) => {
 
 const allowedStaticPath = (pathname) => {
   if (pathname === "/") return path.join(ROOT, "index.html");
-  if (["/style.css", "/main.js", "/robots.txt", "/privacidad.html", "/terminos.html"].includes(pathname)) return path.join(ROOT, pathname.slice(1));
+  if (["/style.css", "/main.js", "/contact-message.js", "/robots.txt", "/privacidad.html", "/terminos.html"].includes(pathname)) return path.join(ROOT, pathname.slice(1));
   if (!pathname.startsWith("/assets/")) return null;
   let decoded;
   try { decoded = decodeURIComponent(pathname); } catch { return null; }

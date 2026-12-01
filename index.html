@@ -12,15 +12,15 @@
   <meta property="og:locale" content="es_PE">
   <meta property="og:title" content="ÉLITE Event's Iquitos — Wedding & Event Planner">
   <meta property="og:description" content="Diseñamos, planificamos y coordinamos celebraciones con intención en Iquitos, Perú.">
-  <meta property="og:image" content="/assets/elite-events-banner.webp">
-  <meta property="og:image:alt" content="Anillo de compromiso sobre un ramo de rosas rojas">
+  <meta property="og:image" content="/assets/elite-events-hero-violin-1600.webp">
+  <meta property="og:image:alt" content="Una violinista toca durante una celebración en Iquitos">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ÉLITE Event's Iquitos">
   <meta name="twitter:description" content="Celebraciones con alma, hechas para recordar.">
-  <meta name="twitter:image" content="/assets/elite-events-banner.webp">
+  <meta name="twitter:image" content="/assets/elite-events-hero-violin-1600.webp">
   <title>ÉLITE Event's Iquitos — Wedding & Event Planner</title>
-  <link rel="icon" href="assets/elite-events-logo.webp" type="image/webp">
-  <link rel="preload" href="assets/elite-events-banner.webp" as="image" type="image/webp">
+  <link rel="icon" href="assets/elite-events-emblema.webp" type="image/webp">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/elite-events-hero-violin-960.webp 960w, assets/elite-events-hero-violin-1600.webp 1600w, assets/elite-events-hero-violin-2560.webp 2560w, assets/elite-events-hero-violin-3840.webp 3840w" imagesizes="(max-width: 760px) max(100vw, 590px), max(89vw, 150dvh)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -28,13 +28,13 @@
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
-  <header class="site-header" id="inicio">
+  <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#inicio" aria-label="ÉLITE Event's Iquitos, inicio">
-        <img src="assets/elite-events-logo.webp" alt="" width="52" height="52">
+        <img src="assets/elite-events-emblema.webp" alt="" width="60" height="49">
         <span><strong>ÉLITE</strong><small>Event's Iquitos</small></span>
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span><span class="sr-only">Abrir menú</span></button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span class="sr-only">Abrir menú</span></button>
       <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
         <a href="#propuesta">Nosotros</a><a href="#servicios">Servicios</a><a href="#portafolio">Portafolio</a><a href="#contacto">Contacto</a>
       </nav>
@@ -42,29 +42,35 @@
     </div>
   </header>
 
-  <main id="contenido">
-    <section class="hero" aria-labelledby="hero-title">
+  <main id="contenido" tabindex="-1">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-image-wrap">
+        <img src="assets/elite-events-hero-violin-1600.webp"
+             srcset="assets/elite-events-hero-violin-960.webp 960w, assets/elite-events-hero-violin-1600.webp 1600w, assets/elite-events-hero-violin-2560.webp 2560w, assets/elite-events-hero-violin-3840.webp 3840w"
+             sizes="(max-width: 760px) max(100vw, 590px), max(89vw, 150dvh)"
+             alt="Una violinista toca durante una celebración en Iquitos" width="1600" height="1067" fetchpriority="high" draggable="false">
+      </div>
       <div class="hero-copy">
-        <p class="eyebrow"><span></span> Wedding & event planner · Iquitos</p>
+        <p class="eyebrow"><span aria-hidden="true"></span> <span class="hero-text-reveal">Wedding &amp; event planner · Iquitos</span></p>
         <h1 id="hero-title">Celebraciones con <em>alma</em>, hechas para recordar.</h1>
         <p class="hero-lead">Diseñamos, planificamos y coordinamos cada detalle para que vivas tu historia sin prisas, sin estrés y con absoluta confianza.</p>
         <div class="hero-actions"><a class="button" href="#contacto">Empezar a planear</a><a class="text-link" href="#portafolio">Explorar celebraciones <span aria-hidden="true">↗</span></a></div>
-        <dl class="hero-facts" aria-label="Nuestra forma de trabajar">
-          <div><dt>01</dt><dd>Diseño a medida</dd></div><div><dt>02</dt><dd>Acompañamiento real</dd></div><div><dt>03</dt><dd>Ejecución impecable</dd></div>
-        </dl>
-      </div>
-      <div class="hero-visual">
-        <div class="hero-image-wrap"><img src="assets/elite-events-banner.webp" alt="Anillo de compromiso sobre un ramo de rosas rojas" width="960" height="1280" fetchpriority="high" draggable="false"><span class="media-watermark media-watermark--static" aria-hidden="true">ÉLITE · IQUITOS</span></div>
-        <div class="hero-seal" aria-hidden="true"><span>HECHO CON</span><strong>♡</strong><span>EN IQUITOS</span></div>
-        <div class="hero-note"><span class="hero-note-line"></span><p>El comienzo de una historia merece sentirse tan especial como el gran día.</p></div>
       </div>
     </section>
 
-    <section class="manifesto" aria-label="Nuestra promesa"><p>Celebraciones honestas,</p><p><em>detalles que hablan de ustedes.</em></p></section>
+    <aside class="cookie-banner" id="cookie-banner" aria-labelledby="cookie-title" hidden>
+      <div><h2 id="cookie-title">Preferencias de cookies</h2><p>Usamos almacenamiento esencial para proteger el formulario y recordar tu preferencia. No cargamos analítica ni publicidad sin tu permiso.</p></div>
+      <div class="cookie-actions"><button class="button button--small" type="button" data-cookie-choice="all">Aceptar</button><button class="cookie-secondary" type="button" data-cookie-choice="essential">Solo esenciales</button></div>
+    </aside>
 
-    <section class="story section" id="propuesta" aria-labelledby="story-title">
+    <section class="story section" id="propuesta" aria-labelledby="story-title" tabindex="-1">
       <div class="story-media reveal">
-        <div class="story-media-frame"><img src="assets/elite-events-team.webp" alt="Equipo de ÉLITE junto a una pareja el día de su boda" width="908" height="1280" loading="lazy" decoding="async" draggable="false"><span class="media-watermark media-watermark--static" aria-hidden="true">ÉLITE · IQUITOS</span></div>
+        <div class="story-media-frame" data-tilt>
+          <div class="story-photo">
+            <img src="assets/elite-events-banner.webp" alt="Anillo de compromiso sobre un ramo de rosas rojas" width="960" height="1280" loading="lazy" decoding="async" draggable="false">
+            <span class="media-watermark media-watermark--static" aria-hidden="true">ÉLITE · IQUITOS</span>
+          </div>
+        </div>
         <p class="image-caption">Detrás de cada celebración hay escucha, criterio y mucho corazón.</p>
       </div>
       <div class="story-copy reveal">
@@ -79,7 +85,7 @@
       </div>
     </section>
 
-    <section class="services section" id="servicios" aria-labelledby="services-title">
+    <section class="services section" id="servicios" aria-labelledby="services-title" tabindex="-1">
       <div class="section-heading reveal">
         <div><p class="eyebrow"><span></span> Servicios</p><h2 id="services-title">El soporte que tu celebración necesita.</h2></div>
         <p>Elige el nivel de acompañamiento y construiremos una propuesta ajustada a tu fecha, estilo y prioridades.</p>
@@ -91,9 +97,9 @@
       </div>
     </section>
 
-    <section class="portfolio section" id="portafolio" aria-labelledby="portfolio-title">
+    <section class="portfolio section" id="portafolio" aria-labelledby="portfolio-title" tabindex="-1">
       <div class="portfolio-heading reveal"><p class="eyebrow eyebrow--light"><span></span> Historias reales</p><h2 id="portfolio-title">Momentos que merecen quedarse.</h2><p>Una selección de celebraciones diseñadas y coordinadas en Iquitos.</p></div>
-      <div class="filter-bar" role="group" aria-label="Filtrar portafolio">
+      <div class="filter-bar reveal" role="group" aria-label="Filtrar portafolio">
         <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Todo <span id="count-all"></span></button>
         <button class="filter-button" type="button" data-filter="image" aria-pressed="false">Fotografías <span id="count-images"></span></button>
         <button class="filter-button" type="button" data-filter="video" aria-pressed="false">Videos <span id="count-videos"></span></button>
@@ -102,7 +108,7 @@
       <div class="portfolio-more"><button class="button button--outline-light" id="load-more" type="button">Ver más momentos</button></div>
     </section>
 
-    <section class="contact section" id="contacto" aria-labelledby="contact-title">
+    <section class="contact section" id="contacto" aria-labelledby="contact-title" tabindex="-1">
       <div class="contact-intro reveal">
         <p class="eyebrow"><span></span> Hablemos de tu fecha</p><h2 id="contact-title">Tu celebración puede empezar aquí.</h2><p>Cuéntanos lo esencial. Te responderemos para conocerte, resolver tus dudas y preparar el siguiente paso.</p>
         <address><a href="tel:+51999999999"> +51 977 969 259 / +51 947 415 171 </a><a href="mailto:elite.events.iqts@gmail.com">elite.events.iqts@gmail.com</a><span>Iquitos, Perú</span></address>
@@ -116,7 +122,11 @@
           <div class="form-field"><label for="contact-email">Email</label><input id="contact-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="tu@email.com" maxlength="120" aria-describedby="email-error"><span class="field-error" id="email-error"></span></div>
           <div class="form-field"><label for="contact-date">Fecha estimada</label><input id="contact-date" type="date" name="date" aria-describedby="date-error"><span class="field-error" id="date-error"></span></div>
         </div>
-        <div class="form-field"><label for="contact-message">Cuéntanos sobre tu celebración</label><textarea id="contact-message" name="message" rows="4" placeholder="Tipo de celebración, número de invitados, estilo o cualquier idea que quieras compartir…" minlength="20" maxlength="1200" aria-describedby="message-error"></textarea><span class="field-error" id="message-error"></span></div>
+        <div class="form-field">
+          <label for="contact-message">Cuéntanos sobre tu celebración (opcional)</label>
+          <textarea id="contact-message" name="message" rows="4" placeholder="Tipo de celebración, número de invitados, estilo o cualquier idea que quieras compartir…" aria-describedby="message-word-count message-error"></textarea>
+          <div class="message-feedback"><span class="field-error" id="message-error"></span><span class="word-count" id="message-word-count">0 / 999 palabras</span></div>
+        </div>
         <div class="honeypot" aria-hidden="true"><label for="contact-website">Sitio web</label><input id="contact-website" type="text" name="website" tabindex="-1" autocomplete="off"></div>
         <div class="consent-field"><label class="consent" for="contact-consent"><input id="contact-consent" name="consent" type="checkbox" aria-describedby="consent-error"><span>Acepto que mis datos sean usados únicamente para responder esta consulta.</span></label><span class="field-error" id="consent-error"></span></div>
         <button class="button form-submit" type="submit"><span class="submit-label">Enviar consulta</span><span aria-hidden="true">↗</span></button>
@@ -126,7 +136,7 @@
   </main>
 
   <footer class="site-footer">
-    <div class="footer-main"><a class="footer-brand" href="#inicio"><img src="assets/elite-events-logo.webp" alt="ÉLITE Event's Iquitos" width="120" height="115" loading="lazy" decoding="async"></a><p>Creamos celebraciones que se sienten profundamente tuyas.</p><div class="footer-nav"><a href="#propuesta">Nosotros</a><a href="#servicios">Servicios</a><a href="#portafolio">Portafolio</a><a href="#contacto">Contacto</a></div><div class="footer-social"><a href="https://www.instagram.com/atorres_weddingplanner/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.facebook.com/profile.php?id=100064006771674" target="_blank" rel="noopener noreferrer">Facebook ↗</a></div></div>
+    <div class="footer-main reveal"><a class="footer-brand" href="#inicio"><img src="assets/elite-events-emblema.webp" alt="ÉLITE Event's Iquitos" width="120" height="98" loading="lazy" decoding="async"></a><p>Creamos celebraciones que se sienten profundamente tuyas.</p><div class="footer-nav"><a href="#propuesta">Nosotros</a><a href="#servicios">Servicios</a><a href="#portafolio">Portafolio</a><a href="#contacto">Contacto</a></div><div class="footer-social"><a href="https://www.instagram.com/atorres_weddingplanner/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.facebook.com/profile.php?id=100064006771674" target="_blank" rel="noopener noreferrer">Facebook ↗</a></div></div>
     <div class="footer-bottom"><span>© <span id="current-year"></span> ÉLITE Event's Iquitos</span><nav class="footer-legal" aria-label="Información legal"><a href="/privacidad.html">Política de privacidad</a><a href="/terminos.html">Términos y condiciones</a></nav><span>Iquitos, Perú</span></div>
   </footer>
 
@@ -134,11 +144,7 @@
     <div class="lightbox-topbar"><div><p id="lightbox-type">Fotografía</p><h2 id="lightbox-location">Iquitos, Perú</h2></div><button class="lightbox-close" type="button" aria-label="Cerrar vista">×</button></div>
     <div class="lightbox-stage" id="lightbox-stage"></div><p class="lightbox-caption">Una celebración cuidada en cada detalle por ÉLITE Event's Iquitos.</p>
   </dialog>
-  <section class="cookie-banner" id="cookie-banner" aria-labelledby="cookie-title" hidden>
-    <div><p class="cookie-kicker">Tu privacidad</p><h2 id="cookie-title">Cookies bajo tu control.</h2><p>Usamos almacenamiento esencial para proteger el formulario y recordar tu preferencia. No cargamos analítica ni publicidad sin tu permiso.</p></div>
-    <div class="cookie-actions"><button class="button button--cookie" type="button" data-cookie-choice="all">Aceptar</button><button class="cookie-secondary" type="button" data-cookie-choice="essential">Solo esenciales</button></div>
-  </section>
   <noscript><p class="noscript">Activa JavaScript para explorar y filtrar la galería.</p></noscript>
-  <script src="main.js" defer></script>
+  <script type="module" src="main.js"></script>
 </body>
 </html>

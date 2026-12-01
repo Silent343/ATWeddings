@@ -1,47 +1,80 @@
-const asset = (name) => `assets/${name}`;
+import { MESSAGE_WORD_LIMIT, countMessageWords, messageLimitError } from "./contact-message.js";
+
+const mediaItem = (type, number, aspectRatio) => {
+  const id = String(number).padStart(2, "0");
+  const filename = type === "image" ? `foto-${id}.webp` : `video-${id}.mp4`;
+  return { type, aspectRatio, src: `assets/elite-eventos-iquitos-${filename}` };
+};
+
+// Width-to-height ratios from the original files reserve space before media loads.
+const laterVideoRatios = [
+  0.563, 1.778, 1.793, 0.75, 0.75, 0.563, 0.558, 0.563, 1.793, 0.563, 0.558, 0.563, 0.563, 1.778,
+  0.563, 0.563, 0.563, 0.563, 0.563, 0.563, 0.563, 0.563, 0.558, 1.778, 1.778, 0.563, 1.778, 0.563
+];
 
 const portfolioMedia = [
-  { type: "image", src: asset("elite-eventos-iquitos-foto-01.webp") },
-  { type: "image", src: asset("elite-eventos-iquitos-foto-02.webp") },
-  { type: "video", src: asset("elite-eventos-iquitos-video-01.mp4") },
-  { type: "image", src: asset("elite-eventos-iquitos-foto-03.webp") },
-  { type: "image", src: asset("elite-eventos-iquitos-foto-04.webp") },
-  { type: "video", src: asset("elite-eventos-iquitos-video-02.mp4") },
-  { type: "image", src: asset("elite-eventos-iquitos-foto-05.webp") },
-  { type: "image", src: asset("elite-eventos-iquitos-foto-06.webp") },
-  { type: "image", src: asset("elite-eventos-iquitos-foto-07.webp") },
-  { type: "video", src: asset("elite-eventos-iquitos-video-03.mp4") },
-  { type: "image", src: asset("elite-eventos-iquitos-foto-08.webp") },
-  { type: "image", src: asset("elite-eventos-iquitos-foto-09.webp") },
-  { type: "image", src: asset("elite-eventos-iquitos-foto-10.webp") },
-  { type: "video", src: asset("elite-eventos-iquitos-video-04.mp4") },
-  { type: "image", src: asset("elite-eventos-iquitos-foto-11.webp") },
-  { type: "image", src: asset("elite-eventos-iquitos-foto-12.webp") },
-  { type: "video", src: asset("elite-eventos-iquitos-video-05.mp4") },
-  { type: "image", src: asset("elite-eventos-iquitos-foto-13.webp") },
-  { type: "image", src: asset("elite-eventos-iquitos-foto-14.webp") },
-  { type: "image", src: asset("elite-eventos-iquitos-foto-15.webp") },
-  { type: "image", src: asset("elite-eventos-iquitos-foto-16.webp") },
-  { type: "image", src: asset("elite-eventos-iquitos-foto-17.webp") },
-  ...Array.from({ length: 28 }, (_, index) => ({
-    type: "video",
-    src: asset(`elite-eventos-iquitos-video-${String(index + 6).padStart(2, "0")}.mp4`)
-  }))
+  mediaItem("image", 1, 1.475),
+  mediaItem("image", 2, 0.75),
+  mediaItem("video", 1, 0.75),
+  mediaItem("image", 3, 0.667),
+  mediaItem("image", 4, 1.492),
+  mediaItem("video", 2, 0.563),
+  mediaItem("image", 5, 0.739),
+  mediaItem("image", 6, 1.499),
+  mediaItem("image", 7, 0.8),
+  mediaItem("video", 3, 0.563),
+  mediaItem("image", 8, 1.461),
+  mediaItem("image", 9, 0.75),
+  mediaItem("image", 10, 0.656),
+  mediaItem("video", 4, 0.563),
+  mediaItem("image", 11, 0.461),
+  mediaItem("image", 12, 0.667),
+  mediaItem("video", 5, 0.563),
+  mediaItem("image", 13, 1.481),
+  mediaItem("image", 14, 0.73),
+  mediaItem("image", 15, 0.333),
+  mediaItem("image", 16, 1.4),
+  mediaItem("image", 17, 0.334),
+  ...laterVideoRatios.map((ratio, index) => mediaItem("video", index + 6, ratio))
 ];
 
 const header = document.querySelector(".site-header");
 const menuButton = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".site-nav");
 
-const setMenu = (open) => {
-  menuButton?.classList.toggle("is-open", open);
-  nav?.classList.toggle("is-open", open);
-  menuButton?.setAttribute("aria-expanded", String(open));
-};
+if (header && menuButton && nav) {
+  const navBreakpoint = window.matchMedia("(max-width: 980px)");
+  const menuLabel = menuButton.querySelector(".sr-only");
+  const isOpen = () => menuButton.getAttribute("aria-expanded") === "true";
+  const setMenu = (open) => {
+    header.classList.toggle("is-menu-open", open);
+    menuButton.classList.toggle("is-open", open);
+    nav.classList.toggle("is-open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuLabel.textContent = open ? "Cerrar menú" : "Abrir menú";
+  };
 
-menuButton?.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
-nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
-window.addEventListener("scroll", () => header?.classList.toggle("is-scrolled", window.scrollY > 12), { passive: true });
+  header.classList.add("has-menu");
+  menuButton.hidden = false;
+  menuButton.addEventListener("click", () => setMenu(!isOpen()));
+  nav.addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    if (!link || !navBreakpoint.matches) return;
+    setMenu(false);
+    document.getElementById(link.hash.slice(1))?.focus({ preventScroll: true });
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isOpen()) {
+      setMenu(false);
+      menuButton.focus();
+    }
+  });
+  navBreakpoint.addEventListener("change", () => setMenu(false));
+
+  const updateHeader = () => header.classList.toggle("is-scrolled", window.scrollY > 12);
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
+}
 
 const grid = document.querySelector("#media-grid");
 const loadMoreButton = document.querySelector("#load-more");
@@ -52,7 +85,8 @@ const lightboxType = document.querySelector("#lightbox-type");
 const lightboxClose = document.querySelector(".lightbox-close");
 
 let activeFilter = "all";
-let visibleLimit = 12;
+const galleryPageSize = 12;
+let visibleLimit = galleryPageSize;
 
 const filteredMedia = () => activeFilter === "all"
   ? portfolioMedia
@@ -112,15 +146,78 @@ const mediaNode = (item, index) => {
   return card;
 };
 
-const renderGallery = () => {
+const renderGallery = (replace = false) => {
   if (!grid) return;
   const items = filteredMedia();
-  const visibleItems = items.slice(0, visibleLimit);
+  const dimensions = getComputedStyle(grid);
+  const columnCount = Number.parseInt(dimensions.getPropertyValue("--media-columns"), 10);
+  const gap = Number.parseFloat(dimensions.columnGap);
+  const minimumHeight = Number.parseFloat(dimensions.getPropertyValue("--media-min-height"));
+  const columnWidth = (grid.clientWidth - (columnCount - 1) * gap) / columnCount;
+  if (!columnWidth) return;
+
+  const requestedCount = Math.min(visibleLimit, items.length);
+  const candidateCount = Math.min(requestedCount + columnCount, items.length);
+  const heights = Array(columnCount).fill(0);
+  const placements = [];
+  let best = { score: Infinity, count: 0, heights };
+
+  // Use the shortest column each time. Try a few more pieces when they help fill out the bottom.
+  for (let index = 0; index < candidateCount; index += 1) {
+    const column = heights.indexOf(Math.min(...heights));
+    const height = Math.ceil(Math.max(minimumHeight, columnWidth / Math.max(.52, items[index].aspectRatio)));
+    heights[column] += height + gap;
+    placements.push({ column, height });
+
+    const count = index + 1;
+    if (count < requestedCount) continue;
+    const averageHeight = heights.reduce((total, value) => total + value, 0) / columnCount;
+    const spread = (Math.max(...heights) - Math.min(...heights)) / averageHeight;
+    const score = spread + .02 * (count - requestedCount);
+    if (score < best.score) best = { score, count, heights: heights.slice() };
+  }
+
+  const visiblePlacements = placements.slice(0, best.count);
+  if (replace) grid.replaceChildren();
+  while (grid.childElementCount > best.count) grid.lastElementChild.remove();
+  const firstIndex = grid.childElementCount;
   const fragment = document.createDocumentFragment();
-  visibleItems.forEach((item, index) => fragment.append(mediaNode(item, index)));
-  grid.replaceChildren(fragment);
-  loadMoreButton.hidden = visibleItems.length >= items.length;
+  items.slice(firstIndex, best.count).forEach((item, index) => fragment.append(mediaNode(item, index)));
+  grid.append(fragment);
+
+  // Level the bottom by sharing the remaining height change across each column's thumbnails.
+  const piecesPerColumn = Array(columnCount).fill(0);
+  visiblePlacements.forEach(({ column }) => { piecesPerColumn[column] += 1; });
+  const activeColumnCount = piecesPerColumn.filter(Boolean).length;
+  const targetHeight = Math.round(best.heights.reduce((total, value) => total + value, 0) / (activeColumnCount || 1));
+  const offsets = Array.from({ length: columnCount }, () => ({ original: 0, fitted: 0, pieces: 0 }));
+  visiblePlacements.forEach(({ column, height }, index) => {
+    const offset = offsets[column];
+    const totalGaps = piecesPerColumn[column] * gap;
+    const scale = (targetHeight - totalGaps) / (best.heights[column] - totalGaps);
+    const start = offset.fitted;
+    offset.original += height;
+    offset.pieces += 1;
+    offset.fitted = Math.round(offset.original * scale) + offset.pieces * gap;
+    const card = grid.children[index];
+    card.style.gridColumnStart = String(column + 1);
+    card.style.gridRowStart = String(start + 1);
+    card.style.gridRowEnd = "span " + (offset.fitted - start);
+  });
+  loadMoreButton.hidden = best.count >= items.length;
 };
+
+if (grid && "ResizeObserver" in window) {
+  let previousWidth = 0;
+  const galleryObserver = new ResizeObserver(([entry]) => {
+    if (entry.contentRect.width === previousWidth) return;
+    previousWidth = entry.contentRect.width;
+    renderGallery();
+  });
+  galleryObserver.observe(grid);
+} else {
+  window.addEventListener("resize", () => renderGallery(), { passive: true });
+}
 
 const updateCounts = () => {
   const imageCount = portfolioMedia.filter((item) => item.type === "image").length;
@@ -133,18 +230,18 @@ const updateCounts = () => {
 filters.forEach((button) => {
   button.addEventListener("click", () => {
     activeFilter = button.dataset.filter;
-    visibleLimit = 12;
+    visibleLimit = galleryPageSize;
     filters.forEach((filter) => {
       const active = filter === button;
       filter.classList.toggle("is-active", active);
       filter.setAttribute("aria-pressed", String(active));
     });
-    renderGallery();
+    renderGallery(true);
   });
 });
 
 loadMoreButton?.addEventListener("click", () => {
-  visibleLimit += 9;
+  visibleLimit = grid.childElementCount + galleryPageSize;
   renderGallery();
 });
 
@@ -214,21 +311,43 @@ document.addEventListener("dragstart", (event) => {
   if (event.target.closest(protectedMediaSelector)) event.preventDefault();
 });
 
-const revealObserver = "IntersectionObserver" in window
-  ? new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: .12 })
-  : null;
+const tiltFrame = document.querySelector("[data-tilt]");
+if (tiltFrame) {
+  const tiltMode = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+  const resetTilt = () => {
+    tiltFrame.classList.remove("is-tilting");
+    tiltFrame.style.removeProperty("--tilt-x");
+    tiltFrame.style.removeProperty("--tilt-y");
+  };
+  tiltFrame.addEventListener("pointermove", (event) => {
+    if (!tiltMode.matches || event.pointerType === "touch") return;
+    const frame = tiltFrame.getBoundingClientRect();
+    const x = Math.min(1, Math.max(0, (event.clientX - frame.left) / frame.width));
+    const y = Math.min(1, Math.max(0, (event.clientY - frame.top) / frame.height));
+    tiltFrame.style.setProperty("--tilt-x", (5 - 10 * y) + "deg");
+    tiltFrame.style.setProperty("--tilt-y", (14 * x - 7) + "deg");
+    tiltFrame.classList.add("is-tilting");
+  });
+  tiltFrame.addEventListener("pointerleave", resetTilt);
+  tiltFrame.addEventListener("pointercancel", resetTilt);
+  tiltMode.addEventListener("change", resetTilt);
+}
 
-document.querySelectorAll(".reveal").forEach((element) => {
-  if (revealObserver) revealObserver.observe(element);
-  else element.classList.add("is-visible");
-});
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      target.classList.remove("is-pending");
+      observer.unobserve(target);
+    });
+  }, { rootMargin: "0px 0px -20px" });
+
+  document.querySelectorAll(".reveal").forEach((element) => {
+    if (element.getBoundingClientRect().top < window.innerHeight) return;
+    element.classList.add("is-pending");
+    revealObserver.observe(element);
+  });
+}
 
 const dateInput = document.querySelector('input[type="date"]');
 if (dateInput) dateInput.min = new Date().toISOString().split("T")[0];
@@ -242,7 +361,7 @@ const validationMessages = {
   phone: (value) => /^\+?[0-9()\s-]{7,20}$/.test(value.trim()) ? "" : "Escribe un número de celular válido.",
   email: (value) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/u.test(value.trim()) && value.length <= 120 ? "" : "Escribe un correo válido, por ejemplo nombre@dominio.com.",
   date: (value) => !value || /^\d{4}-\d{2}-\d{2}$/.test(value) ? "" : "Selecciona una fecha válida.",
-  message: (value) => value.trim().length >= 20 && value.trim().length <= 1200 ? "" : "Cuéntanos un poco más: entre 20 y 1200 caracteres.",
+  message: (value) => messageLimitError(countMessageWords(value)),
   consent: (value) => value ? "" : "Necesitamos tu autorización para responder la consulta."
 };
 
@@ -275,10 +394,25 @@ const validateForm = () => {
 Object.keys(validationMessages).forEach((name) => {
   const field = fieldElement(name);
   field?.addEventListener("blur", () => validateField(name));
+  if (name === "message") return;
   field?.addEventListener(field.type === "checkbox" ? "change" : "input", () => {
     if (field.getAttribute("aria-invalid") === "true") validateField(name);
   });
 });
+
+const messageField = fieldElement("message");
+const wordCount = document.querySelector("#message-word-count");
+const updateWordCount = () => {
+  if (!messageField || !wordCount) return;
+  const words = countMessageWords(messageField.value);
+  const error = messageLimitError(words);
+  wordCount.textContent = words + " / " + MESSAGE_WORD_LIMIT + " palabras";
+  wordCount.classList.toggle("is-over-limit", Boolean(error));
+  if (error || messageField.getAttribute("aria-invalid") === "true") setFieldError("message", error);
+};
+messageField?.addEventListener("input", updateWordCount);
+contactForm?.addEventListener("reset", () => queueMicrotask(updateWordCount));
+updateWordCount();
 
 const refreshCsrfToken = async () => {
   const response = await fetch("/api/csrf", { headers: { Accept: "application/json" }, credentials: "same-origin" });
@@ -336,7 +470,8 @@ contactForm?.addEventListener("submit", async (event) => {
 
   try {
     const { response, result } = await submitContact(payload);
-    if (result.fields) Object.entries(result.fields).forEach(([name, message]) => setFieldError(name, message));
+    const fields = result.fields ?? result.errors;
+    if (fields) Object.entries(fields).forEach(([name, message]) => setFieldError(name, message));
     if (!response.ok) {
       showFormStatus(result.message || "No pudimos enviar tu consulta.", "error");
       const firstInvalid = contactForm.querySelector('[aria-invalid="true"]');
