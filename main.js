@@ -97,7 +97,7 @@ const mediaNode = (item, index) => {
   card.className = "media-card";
   card.type = "button";
   card.dataset.index = String(portfolioMedia.indexOf(item));
-  card.style.animationDelay = `${Math.min(index * 35, 280)}ms`;
+  card.style.animationDelay = `${Math.min(index * 20, 160)}ms`;
   card.setAttribute("aria-label", `Abrir ${item.type === "video" ? "video" : "fotografía"} de una celebración en Iquitos, Perú`);
 
   let media;
@@ -340,7 +340,7 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
       target.classList.remove("is-pending");
       observer.unobserve(target);
     });
-  }, { rootMargin: "0px 0px -20px" });
+  }, { rootMargin: "0px 0px 48px" });
 
   document.querySelectorAll(".reveal").forEach((element) => {
     if (element.getBoundingClientRect().top < window.innerHeight) return;
